@@ -183,10 +183,10 @@ ob_start();
     /* The article preview: a stand-in for a theme, setting the --teme-* tokens a real theme sets. */
     .preview { background: var(--teme-base); color: var(--teme-contrast); font: 400 1.0625rem/1.65 var(--teme-font-body); transition: background .2s, color .2s; }
     .preview .lc-name { font-family: var(--teme-font-heading); }
-    .preview[data-theme="default"] { --teme-base: #fbfaf7; --teme-contrast: #1d1b16; --teme-accent: #2f5bd3; --teme-on-accent: #fff; --teme-font-body: "IBM Plex Sans Variable", system-ui, sans-serif; --teme-font-heading: "IBM Plex Sans Variable", system-ui, sans-serif; }
-    .preview[data-theme="warm"] { --teme-base: #fbf8f3; --teme-contrast: #23201b; --teme-accent: #b3261e; --teme-on-accent: #fff; --teme-font-body: Georgia, "Times New Roman", serif; --teme-font-heading: "IBM Plex Sans Variable", system-ui, sans-serif; }
-    .preview[data-theme="forest"] { --teme-base: #f4f7f2; --teme-contrast: #17231a; --teme-accent: #2d6a3e; --teme-on-accent: #fff; --teme-font-body: "IBM Plex Sans Variable", system-ui, sans-serif; --teme-font-heading: Georgia, serif; }
-    .preview[data-theme="dark"] { --teme-base: #15171b; --teme-contrast: #e9e7e1; --teme-accent: #8fb3ff; --teme-on-accent: #0d1424; --teme-font-body: "IBM Plex Sans Variable", system-ui, sans-serif; --teme-font-heading: "IBM Plex Sans Variable", system-ui, sans-serif; }
+    .preview[data-theme="default"] { --teme-base: #fbfaf7; --teme-contrast: #1d1b16; --teme-accent: #2f5bd3; --teme-on-accent: #fff; --teme-font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --teme-font-heading: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .preview[data-theme="warm"] { --teme-base: #fbf8f3; --teme-contrast: #23201b; --teme-accent: #b3261e; --teme-on-accent: #fff; --teme-font-body: Charter, "Bitstream Charter", Georgia, serif; --teme-font-heading: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .preview[data-theme="forest"] { --teme-base: #f4f7f2; --teme-contrast: #17231a; --teme-accent: #2d6a3e; --teme-on-accent: #fff; --teme-font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --teme-font-heading: Georgia, serif; }
+    .preview[data-theme="dark"] { --teme-base: #15171b; --teme-contrast: #e9e7e1; --teme-accent: #8fb3ff; --teme-on-accent: #0d1424; --teme-font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --teme-font-heading: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     .preview { --teme-rule: color-mix(in oklab, var(--teme-contrast) 14%, var(--teme-base)); --teme-muted: color-mix(in oklab, var(--teme-contrast) 62%, var(--teme-base)); }
     .frame { margin-inline: auto; transition: max-width .25s ease; }
     .frame[data-width="article"] { max-width: 42rem; }
@@ -206,7 +206,7 @@ ob_start();
       <div class="controls" role="group" aria-label="Preview controls">
         <label><span>Theme</span>
           <select id="theme">
-            <option value="default">Teme default</option>
+            <option value="default">Clean light (blue accent)</option>
             <option value="warm">Warm magazine (red accent, serif body)</option>
             <option value="forest">Outdoors (green accent)</option>
             <option value="dark">Dark</option>
