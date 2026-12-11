@@ -16,6 +16,7 @@ use KraftySprouts\ListingCards\Card\ListingCard;
 use KraftySprouts\ListingCards\Jobs\FetchListing;
 use KraftySprouts\ListingCards\Jobs\RefreshListings;
 use KraftySprouts\ListingCards\Jobs\SyncItem;
+use KraftySprouts\ListingCards\Sources\AppStore;
 use KraftySprouts\ListingCards\Sources\Sources;
 use KraftySprouts\ListingCards\Sources\WordPressPlugin;
 use KraftySprouts\ListingCards\Sources\WordPressTheme;
@@ -129,6 +130,6 @@ final class ListingCards implements HasCards, HasPluginArea, Plugin, PluginHasJo
      */
     public function sources(): Sources
     {
-        return new Sources(new WordPressPlugin($this->http), new WordPressTheme($this->http));
+        return new Sources(new WordPressPlugin($this->http), new WordPressTheme($this->http), new AppStore($this->http));
     }
 }

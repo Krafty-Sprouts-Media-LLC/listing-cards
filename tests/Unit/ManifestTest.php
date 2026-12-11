@@ -40,7 +40,7 @@ it('styles the card with its own sheet and lets it load store images', function 
 
     expect($contributes['styles'])->toBe([['output' => 'card:listing', 'file' => 'dist/listing.css']])
         ->and(is_file(__DIR__.'/../../dist/listing.css'))->toBeTrue()
-        ->and($contributes['csp'])->toBe(['img' => ['ps.w.org', 's.w.org', 'ts.w.org']]);
+        ->and($contributes['csp'])->toBe(['img' => ['ps.w.org', 's.w.org', 'ts.w.org', '*.mzstatic.com']]);
 });
 
 it('reads the theme’s own design tokens', function (): void {
@@ -75,6 +75,14 @@ it('answers a handler for each declared job and lists its hooks', function (): v
         ->and($manifest['hooks'])->toBe(['ContentPublished', 'ContentRestored', 'ContentUnpublished', 'ContentTrashed', 'ContentDeleted'])
         ->and(array_column($manifest['jobs'], 'tries', 'key'))->toBe(['sync-item' => 3, 'fetch-listing' => 3, 'refresh-listings' => 1])
         ->and($manifest['schedules'])->toBe([['job' => 'refresh-listings', 'every' => 'day']]);
+});
+
+it('reaches wordpress.org and the App Store, and reads both', function (): void {
+    $plugin = new ListingCards(new FakeSettings(), new FakeHttp(), new FakeJobs(), new FakeBodies(), new SpyCardsChanged());
+
+    expect(manifest()['hosts'])->toBe(['api.wordpress.org', 'itunes.apple.com'])
+        ->and(array_map(fn ($source) => $source->key(), $plugin->sources()->all()))->toBe(['wordpress-plugin', 'wordpress-theme', 'app-store'])
+        ->and(manifest()['version'])->toBe('0.2.0');
 });
 
 it('answers a card for each declared id', function (): void {

@@ -3,8 +3,8 @@
     "name": "krafty-sprouts/listing-cards",
     "code": "listing-cards",
     "label": "Listing Cards",
-    "description": "Cards in your articles for wordpress.org plugins and themes: icon, name, developer, rating and a button to the store. Paste the store link into the card; the plugin fetches the details in the background and keeps them fresh. Reviews and list articles get the facts readers look for, without copying them by hand.",
-    "version": "0.1.0",
+    "description": "Cards in your articles for App Store apps and wordpress.org plugins and themes: icon, name, developer, rating, price and a button to the store. Paste the store link into the card; the plugin fetches the details in the background and keeps them fresh. Reviews and list articles get the facts readers look for, without copying them by hand.",
+    "version": "0.2.0",
     "requires": {
         "teme": "^1.21"
     },
@@ -18,7 +18,8 @@
         "http"
     ],
     "hosts": [
-        "api.wordpress.org"
+        "api.wordpress.org",
+        "itunes.apple.com"
     ],
     "hooks": [
         "ContentPublished",
@@ -87,7 +88,7 @@
                         "key": "link",
                         "type": "text",
                         "label": "Store link",
-                        "description": "The address of a wordpress.org plugin or theme page.",
+                        "description": "The address of an App Store app, or of a wordpress.org plugin or theme.",
                         "required": true,
                         "maxLength": 500
                     },
@@ -122,7 +123,8 @@
             "img": [
                 "ps.w.org",
                 "s.w.org",
-                "ts.w.org"
+                "ts.w.org",
+                "*.mzstatic.com"
             ]
         },
         "settings": [
@@ -130,7 +132,7 @@
                 "key": "country",
                 "type": "select",
                 "label": "Store country",
-                "description": "The App Store and Google Play country cards read prices, availability and names from.",
+                "description": "The App Store country cards read prices, availability and names from.",
                 "default": "us",
                 "options": {
                     "us": "United States",
@@ -153,7 +155,7 @@
                 "key": "language",
                 "type": "text",
                 "label": "Store language",
-                "description": "The language Google Play answers in, as a two-letter code such as en or fr.",
+                "description": "The language Google Play answers in, from Listing Cards 0.3.0, as a two-letter code such as en or fr.",
                 "default": "en",
                 "maxLength": 5
             },
@@ -271,7 +273,7 @@
                                     "key": "link",
                                     "type": "url",
                                     "label": "Store link",
-                                    "description": "The address of a wordpress.org plugin or theme page.",
+                                    "description": "The address of an App Store app, or of a wordpress.org plugin or theme.",
                                     "required": true,
                                     "maxLength": 500
                                 }

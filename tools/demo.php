@@ -138,7 +138,7 @@ $sections = [
     ['Before the first fetch', 'A draft’s preview, or the moments after publishing: a plain link to the store.', [
         $card($wpPlugin, 'akismet', null, []),
     ], '0.1.0'],
-    ['App Store', 'Coming in 0.2.0. Sample data.', [
+    ['App Store', 'Read from Apple’s lookup in the site’s store country. Sample data.', [
         $card($appStore, '1234567890', $listing('app-store', '1234567890', Listing::OK, $trailApp, 'us'), [], 'us'),
         $card($appStore, '1234567890', $listing('app-store', '1234567890', Listing::OK, $trailApp, 'us'), ['style' => 'full'], 'us'),
     ], '0.2.0'],
@@ -228,7 +228,7 @@ ob_start();
       <section class="state">
         <div class="state-head">
           <h2><?= htmlspecialchars($title) ?></h2>
-          <span class="tag"><?= $version === '0.1.0' ? 'In 0.1.0' : 'Preview · '.$version ?></span>
+          <span class="tag"><?= in_array($version, ['0.1.0', '0.2.0'], true) ? 'In '.$version : 'Preview · '.$version ?></span>
         </div>
         <p class="note"><?= htmlspecialchars($note) ?></p>
 <?php foreach ($cards as $html): ?>

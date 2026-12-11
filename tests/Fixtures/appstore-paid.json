@@ -1,0 +1,29 @@
+{
+ "resultCount": 1,
+ "results": [
+  {
+   "trackId": 1234567890,
+   "trackName": "Trailhead: Hike & GPS Maps",
+   "sellerName": "Trailhead Labs",
+   "artistName": "Trailhead Labs",
+   "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/92/43/0792432c-3d10-31d5-74cb-ca08d49b001f/Icon-Production-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "averageUserRating": 4.0,
+   "userRatingCount": 12,
+   "formattedPrice": "$4.99",
+   "price": 4.99,
+   "currency": "USD",
+   "primaryGenreName": "Navigation",
+   "version": "590.0.0",
+   "currentVersionReleaseDate": "2026-12-08T10:58:08Z",
+   "description": "Offline <b>topo</b> maps &amp; trail guidance.",
+   "screenshotUrls": [],
+   "ipadScreenshotUrls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c5/65/da/c565da12-1bbe-8139-9f75-80701690d21d/iPad2-Marketplace.png/576x768bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/07/19/75/071975e8-2526-6aa8-522d-8aa2f4129ddf/iPad2-Feed.png/576x768bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/61/66/08/616608af-bed2-e5d5-23ce-e74d6f26a48f/iPad2-Reels.png/576x768bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c2/7b/9d/c27b9d56-4a24-0597-3004-e7a8eb116ef3/iPad2-Reels-Messaging.png/576x768bb.png"
+   ],
+   "trackViewUrl": "https://apps.apple.com/us/app/facebook/id284882215?uo=4"
+  }
+ ]
+}

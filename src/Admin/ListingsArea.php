@@ -114,7 +114,7 @@ final class ListingsArea implements HasRowById, PluginArea
         $parsed = $this->sources->parse($link, $this->config->country());
 
         if ($parsed === null) {
-            throw new WriteRefused(__('This isn’t a store link Listing Cards knows. Paste a wordpress.org plugin or theme address.'));
+            throw new WriteRefused(__('This isn’t a store link Listing Cards knows. Paste a wordpress.org plugin or theme, or an App Store app, address.'));
         }
 
         if ($id !== null) {
@@ -184,6 +184,7 @@ final class ListingsArea implements HasRowById, PluginArea
         return match ($source) {
             'wordpress-plugin' => __('WordPress.org plugin'),
             'wordpress-theme' => __('WordPress.org theme'),
+            'app-store' => __('App Store'),
             default => $source,
         };
     }
