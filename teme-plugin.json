@@ -163,6 +163,122 @@
                 "description": "The card’s button opens the store in a new tab.",
                 "default": true
             }
-        ]
+        ],
+        "permissions": [
+            {
+                "id": "manage",
+                "label": "Manage store listings",
+                "description": "See, add, refresh and delete the store listings cards draw from.",
+                "roles": [
+                    "editor"
+                ]
+            }
+        ],
+        "actions": [
+            {
+                "id": "refresh",
+                "label": "Refresh now",
+                "description": "Fetches this listing from its store now.",
+                "row": true,
+                "job": "fetch-listing"
+            },
+            {
+                "id": "refresh-all",
+                "label": "Refresh all listings",
+                "description": "Fetches every listing not checked in the last day.",
+                "job": "refresh-listings"
+            }
+        ],
+        "area": {
+            "label": "Store listings",
+            "description": "Every store listing your cards draw from, its status and where it’s used.",
+            "permission": "manage",
+            "menu": "content",
+            "icon": "grid",
+            "pages": [
+                {
+                    "id": "listings",
+                    "label": "Listings",
+                    "blocks": [
+                        {
+                            "type": "actions",
+                            "id": "refresh",
+                            "actions": [
+                                "refresh-all"
+                            ]
+                        },
+                        {
+                            "type": "table",
+                            "id": "library",
+                            "record": "listings",
+                            "columns": [
+                                {
+                                    "id": "name",
+                                    "label": "Listing",
+                                    "kind": "link"
+                                },
+                                {
+                                    "id": "source",
+                                    "label": "Store",
+                                    "kind": "text"
+                                },
+                                {
+                                    "id": "rating",
+                                    "label": "Rating",
+                                    "kind": "number",
+                                    "sortable": true
+                                },
+                                {
+                                    "id": "status",
+                                    "label": "Status",
+                                    "kind": "badge"
+                                },
+                                {
+                                    "id": "fetched",
+                                    "label": "Last fetched",
+                                    "kind": "text",
+                                    "sortable": true
+                                },
+                                {
+                                    "id": "used",
+                                    "label": "Used in articles",
+                                    "kind": "number"
+                                }
+                            ],
+                            "search": true,
+                            "perPage": 50,
+                            "rowActions": [
+                                "refresh",
+                                "delete"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "records": [
+                {
+                    "id": "listings",
+                    "label": "Listing",
+                    "plural": "Listings",
+                    "titleField": "link",
+                    "sections": [
+                        {
+                            "id": "listing",
+                            "label": "Listing",
+                            "fields": [
+                                {
+                                    "key": "link",
+                                    "type": "url",
+                                    "label": "Store link",
+                                    "description": "The address of a wordpress.org plugin or theme page.",
+                                    "required": true,
+                                    "maxLength": 500
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
     }
 }

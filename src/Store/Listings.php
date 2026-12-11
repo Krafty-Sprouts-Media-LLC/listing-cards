@@ -167,6 +167,39 @@ final class Listings implements FindsListing
         Db::table(Db::LISTINGS)->where('id', $id)->delete();
     }
 
+    /**
+     * One page of listings for the admin table: searched by name or id, sorted
+     * by rating or last fetch (newest first otherwise), with the total.
+     *
+     * @return array{0: list<Listing>, 1: int}
+     *
+     * @since 0.1.0
+     */
+    public function page(string $search, ?string $sort, string $direction, int $page, int $perPage): array
+    {
+        $query = Db::table(Db::LISTINGS);
+        $search = trim($search);
+
+        if ($search !== '') {
+            $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search).'%';
+            $query->where(fn ($where) => $where->where('external_id', 'ilike', $like)->orWhereRaw("data->>'name' ilike ?", [$like]));
+        }
+
+        $total = (clone $query)->count();
+        $direction = $direction === 'asc' ? 'asc' : 'desc';
+
+        match ($sort) {
+            'rating' => $query->orderByRaw("(data->>'rating')::numeric {$direction} nulls last"),
+            'fetched' => $query->orderByRaw("fetched_at {$direction} nulls last"),
+            default => $query->orderBy('created_at', 'desc'),
+        };
+
+        $perPage = max(1, min(100, $perPage));
+        $rows = $query->orderBy('id')->offset((max(1, $page) - 1) * $perPage)->limit($perPage)->get();
+
+        return [$rows->map(fn (stdClass $row): Listing => self::listing($row))->values()->all(), $total];
+    }
+
     private static function listing(stdClass $row): Listing
     {
         $data = is_string($row->data) ? json_decode($row->data, true) : null;

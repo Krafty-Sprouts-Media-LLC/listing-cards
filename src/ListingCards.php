@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace KraftySprouts\ListingCards;
 
+use KraftySprouts\ListingCards\Admin\ListingsArea;
 use KraftySprouts\ListingCards\Card\ListingCard;
 use KraftySprouts\ListingCards\Jobs\FetchListing;
 use KraftySprouts\ListingCards\Jobs\RefreshListings;
@@ -20,6 +21,8 @@ use KraftySprouts\ListingCards\Sources\WordPressPlugin;
 use KraftySprouts\ListingCards\Sources\WordPressTheme;
 use KraftySprouts\ListingCards\Store\Listings;
 use KraftySprouts\ListingCards\Store\Uses;
+use Teme\Contracts\Admin\HasPluginArea;
+use Teme\Contracts\Admin\PluginArea;
 use Teme\Contracts\Cards\CardsChanged;
 use Teme\Contracts\Cards\HasCards;
 use Teme\Contracts\Content\ContentDeleted;
@@ -41,7 +44,7 @@ use Teme\Contracts\Settings\SettingsReader;
  *
  * @since 0.1.0
  */
-final class ListingCards implements HasCards, Plugin, PluginHasJobs
+final class ListingCards implements HasCards, HasPluginArea, Plugin, PluginHasJobs
 {
     /**
      * Teme hands the plugin only its own doors, so the plugin builds its
@@ -96,6 +99,16 @@ final class ListingCards implements HasCards, Plugin, PluginHasJobs
     public function cards(): array
     {
         return ['listing' => new ListingCard(new Listings(), $this->sources(), new Config($this->settings))];
+    }
+
+    /**
+     * The Store listings admin area.
+     *
+     * @since 0.1.0
+     */
+    public function pluginArea(): PluginArea
+    {
+        return new ListingsArea(new Listings(), new Uses(), $this->sources(), new Config($this->settings), $this->jobs);
     }
 
     /**
