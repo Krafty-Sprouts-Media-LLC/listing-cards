@@ -35,6 +35,7 @@ Gaps and bugs in Teme found while building Listing Cards (`krafty-sprouts/listin
 ## Editor: the card's form appears twice, and its select field
 
 - **Issues:** https://github.com/temecms/teme/issues/1150 (the card's fields shown both in the article and in the right-hand panel, under wording about "a theme's regions") and https://github.com/temecms/teme/issues/1151 (the Style select shows empty instead of Compact; a choice made in the panel didn't stick once).
+- **Asked for:** https://github.com/temecms/teme/issues/1152, letting a card declare whether its fields are edited inside the article or in the panel. Listing Cards would declare `inline`.
 - **Until they're fixed:** fill the card in from its own form in the article. An empty Style draws as compact, so readers see the default either way.
 
 ## Editor: the insert menu's plugin card entry
