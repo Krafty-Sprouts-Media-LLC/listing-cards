@@ -25,3 +25,9 @@ Gaps and bugs in Teme found while building Listing Cards (`krafty-sprouts/listin
 - **Issue:** https://github.com/temecms/teme/issues/1117 (enhancement, when/later)
 - **What we hit:** pasting an App Store, Google Play or wordpress.org link can't turn into a listing card.
 - **Until it's fixed:** the editor adds the card from the block menu ("From plugins") and pastes the link into its field.
+
+## Testing kit: no way to publish an article with a plugin card
+
+- **Issue:** https://github.com/temecms/teme/issues/1141 (enhancement, when/later)
+- **What we hit:** the kit's `publish()` takes paragraphs only, so a kit test can't place a Store listing card in an article.
+- **Until it's fixed:** `tests/Kit/SyncTest.php` drives `SyncItem` with a stand-in `ItemBodyReader` (`tests/Support/FakeBodies.php`), and proves the publish hook through a draft that already had a recorded use. The card's markup is tested in unit tests.

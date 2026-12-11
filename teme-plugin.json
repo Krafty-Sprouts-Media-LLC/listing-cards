@@ -20,6 +20,23 @@
     "hosts": [
         "api.wordpress.org"
     ],
+    "hooks": [
+        "ContentPublished",
+        "ContentUnpublished",
+        "ContentTrashed",
+        "ContentDeleted"
+    ],
+    "jobs": [
+        {
+            "key": "sync-item",
+            "label": "Add an article’s store links to the listing library",
+            "tries": 3,
+            "backoff": [
+                60,
+                600
+            ]
+        }
+    ],
     "owns": {
         "tables": [
             "listing_cards_listings",

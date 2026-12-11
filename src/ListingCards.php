@@ -12,13 +12,23 @@ declare(strict_types=1);
 namespace KraftySprouts\ListingCards;
 
 use KraftySprouts\ListingCards\Card\ListingCard;
+use KraftySprouts\ListingCards\Jobs\SyncItem;
 use KraftySprouts\ListingCards\Sources\Sources;
 use KraftySprouts\ListingCards\Sources\WordPressPlugin;
 use KraftySprouts\ListingCards\Sources\WordPressTheme;
 use KraftySprouts\ListingCards\Store\Listings;
+use KraftySprouts\ListingCards\Store\Uses;
 use Teme\Contracts\Cards\HasCards;
+use Teme\Contracts\Content\ContentDeleted;
+use Teme\Contracts\Content\ContentPublished;
+use Teme\Contracts\Content\ContentTrashed;
+use Teme\Contracts\Content\ContentUnpublished;
+use Teme\Contracts\Content\ItemBodyReader;
 use Teme\Contracts\Hooks\Hooks;
 use Teme\Contracts\Http\OutboundHttp;
+use Teme\Contracts\Jobs\Jobs;
+use Teme\Contracts\Jobs\PluginHasJobs;
+use Teme\Contracts\Jobs\QueueOptions;
 use Teme\Contracts\Plugins\Plugin;
 use Teme\Contracts\Settings\SettingsReader;
 
@@ -28,7 +38,7 @@ use Teme\Contracts\Settings\SettingsReader;
  *
  * @since 0.1.0
  */
-final class ListingCards implements HasCards, Plugin
+final class ListingCards implements HasCards, Plugin, PluginHasJobs
 {
     /**
      * Teme hands the plugin only its own doors, so the plugin builds its
@@ -37,6 +47,8 @@ final class ListingCards implements HasCards, Plugin
     public function __construct(
         private readonly SettingsReader $settings,
         private readonly OutboundHttp $http,
+        private readonly Jobs $jobs,
+        private readonly ItemBodyReader $bodies,
     ) {}
 
     /**
@@ -44,7 +56,29 @@ final class ListingCards implements HasCards, Plugin
      *
      * @since 0.1.0
      */
-    public function register(Hooks $hooks): void {}
+    public function register(Hooks $hooks): void
+    {
+        $hooks->on(ContentPublished::class, function (ContentPublished $event): void {
+            $this->jobs->queue(SyncItem::KEY, ['item' => $event->item->id], null, new QueueOptions(uniqueKey: 'sync-'.$event->item->id));
+        });
+        $hooks->on(ContentUnpublished::class, static fn (ContentUnpublished $event) => new Uses()->removeFor($event->item->id));
+        $hooks->on(ContentTrashed::class, static fn (ContentTrashed $event) => new Uses()->removeFor($event->item->id));
+        $hooks->on(ContentDeleted::class, static fn (ContentDeleted $event) => new Uses()->removeFor($event->id));
+    }
+
+    /**
+     * The plugin's job handlers, by the keys its manifest declares.
+     *
+     * @return array<string, \Teme\Contracts\Jobs\JobHandler>
+     *
+     * @since 0.1.0
+     */
+    public function jobs(): array
+    {
+        return [
+            SyncItem::KEY => new SyncItem($this->bodies, $this->sources(), new Config($this->settings), new Listings(), new Uses(), $this->jobs),
+        ];
+    }
 
     /**
      * The plugin's cards, by the ids its manifest declares.

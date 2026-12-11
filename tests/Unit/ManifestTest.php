@@ -10,7 +10,9 @@
 declare(strict_types=1);
 
 use KraftySprouts\ListingCards\ListingCards;
+use KraftySprouts\ListingCards\Tests\Support\FakeBodies;
 use KraftySprouts\ListingCards\Tests\Support\FakeHttp;
+use KraftySprouts\ListingCards\Tests\Support\FakeJobs;
 use KraftySprouts\ListingCards\Tests\Support\FakeSettings;
 
 it('declares one article card named listing', function (): void {
@@ -51,10 +53,18 @@ it('declares the store country, language and new tab settings', function (): voi
         ->and($settings['new_tab'])->toMatchArray(['type' => 'boolean', 'default' => true]);
 });
 
+it('answers a handler for each declared job and lists its hooks', function (): void {
+    $manifest = manifest();
+    $plugin = new ListingCards(new FakeSettings(), new FakeHttp(), new FakeJobs(), new FakeBodies());
+
+    expect(array_keys($plugin->jobs()))->toBe(array_column($manifest['jobs'], 'key'))
+        ->and($manifest['hooks'])->toBe(['ContentPublished', 'ContentUnpublished', 'ContentTrashed', 'ContentDeleted']);
+});
+
 it('answers a card for each declared id', function (): void {
     $declared = array_column(manifest()['contributes']['cards'], 'id');
 
-    expect(array_keys(new ListingCards(new FakeSettings(), new FakeHttp())->cards()))->toBe($declared);
+    expect(array_keys(new ListingCards(new FakeSettings(), new FakeHttp(), new FakeJobs(), new FakeBodies())->cards()))->toBe($declared);
 });
 
 /**
