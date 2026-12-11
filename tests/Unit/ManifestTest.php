@@ -14,6 +14,7 @@ use KraftySprouts\ListingCards\Tests\Support\FakeBodies;
 use KraftySprouts\ListingCards\Tests\Support\FakeHttp;
 use KraftySprouts\ListingCards\Tests\Support\FakeJobs;
 use KraftySprouts\ListingCards\Tests\Support\FakeSettings;
+use KraftySprouts\ListingCards\Tests\Support\SpyCardsChanged;
 
 it('declares one article card named listing', function (): void {
     $manifest = manifest();
@@ -55,16 +56,18 @@ it('declares the store country, language and new tab settings', function (): voi
 
 it('answers a handler for each declared job and lists its hooks', function (): void {
     $manifest = manifest();
-    $plugin = new ListingCards(new FakeSettings(), new FakeHttp(), new FakeJobs(), new FakeBodies());
+    $plugin = new ListingCards(new FakeSettings(), new FakeHttp(), new FakeJobs(), new FakeBodies(), new SpyCardsChanged());
 
     expect(array_keys($plugin->jobs()))->toBe(array_column($manifest['jobs'], 'key'))
-        ->and($manifest['hooks'])->toBe(['ContentPublished', 'ContentUnpublished', 'ContentTrashed', 'ContentDeleted']);
+        ->and($manifest['hooks'])->toBe(['ContentPublished', 'ContentUnpublished', 'ContentTrashed', 'ContentDeleted'])
+        ->and(array_column($manifest['jobs'], 'tries', 'key'))->toBe(['sync-item' => 3, 'fetch-listing' => 3, 'refresh-listings' => 1])
+        ->and($manifest['schedules'])->toBe([['job' => 'refresh-listings', 'every' => 'day']]);
 });
 
 it('answers a card for each declared id', function (): void {
     $declared = array_column(manifest()['contributes']['cards'], 'id');
 
-    expect(array_keys(new ListingCards(new FakeSettings(), new FakeHttp(), new FakeJobs(), new FakeBodies())->cards()))->toBe($declared);
+    expect(array_keys(new ListingCards(new FakeSettings(), new FakeHttp(), new FakeJobs(), new FakeBodies(), new SpyCardsChanged())->cards()))->toBe($declared);
 });
 
 /**

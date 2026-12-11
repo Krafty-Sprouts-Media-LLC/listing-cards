@@ -12,12 +12,15 @@ declare(strict_types=1);
 namespace KraftySprouts\ListingCards;
 
 use KraftySprouts\ListingCards\Card\ListingCard;
+use KraftySprouts\ListingCards\Jobs\FetchListing;
+use KraftySprouts\ListingCards\Jobs\RefreshListings;
 use KraftySprouts\ListingCards\Jobs\SyncItem;
 use KraftySprouts\ListingCards\Sources\Sources;
 use KraftySprouts\ListingCards\Sources\WordPressPlugin;
 use KraftySprouts\ListingCards\Sources\WordPressTheme;
 use KraftySprouts\ListingCards\Store\Listings;
 use KraftySprouts\ListingCards\Store\Uses;
+use Teme\Contracts\Cards\CardsChanged;
 use Teme\Contracts\Cards\HasCards;
 use Teme\Contracts\Content\ContentDeleted;
 use Teme\Contracts\Content\ContentPublished;
@@ -49,6 +52,7 @@ final class ListingCards implements HasCards, Plugin, PluginHasJobs
         private readonly OutboundHttp $http,
         private readonly Jobs $jobs,
         private readonly ItemBodyReader $bodies,
+        private readonly CardsChanged $changed,
     ) {}
 
     /**
@@ -77,6 +81,8 @@ final class ListingCards implements HasCards, Plugin, PluginHasJobs
     {
         return [
             SyncItem::KEY => new SyncItem($this->bodies, $this->sources(), new Config($this->settings), new Listings(), new Uses(), $this->jobs),
+            FetchListing::KEY => new FetchListing($this->sources(), new Listings(), new Uses(), $this->changed),
+            RefreshListings::KEY => new RefreshListings(new Listings(), $this->jobs),
         ];
     }
 

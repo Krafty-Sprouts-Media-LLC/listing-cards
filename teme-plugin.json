@@ -35,6 +35,27 @@
                 60,
                 600
             ]
+        },
+        {
+            "key": "fetch-listing",
+            "label": "Fetch a store listing’s details",
+            "tries": 3,
+            "backoff": [
+                300,
+                3600
+            ]
+        },
+        {
+            "key": "refresh-listings",
+            "label": "Refresh store listings not checked in a day",
+            "long": true,
+            "tries": 1
+        }
+    ],
+    "schedules": [
+        {
+            "job": "refresh-listings",
+            "every": "day"
         }
     ],
     "owns": {
