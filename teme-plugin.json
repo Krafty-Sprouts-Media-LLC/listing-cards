@@ -1,0 +1,33 @@
+{
+    "manifest": 1,
+    "name": "krafty-sprouts/listing-cards",
+    "code": "listing-cards",
+    "label": "Listing Cards",
+    "description": "Cards in your articles for wordpress.org plugins and themes: icon, name, developer, rating and a button to the store. Paste the store link into the card; the plugin fetches the details in the background and keeps them fresh. Reviews and list articles get the facts readers look for, without copying them by hand.",
+    "version": "0.1.0",
+    "requires": {
+        "teme": "^1.21"
+    },
+    "plugin": "KraftySprouts\\ListingCards\\ListingCards",
+    "author": "Krafty Sprouts Media, LLC",
+    "license": "GPL-2.0-or-later",
+    "capabilities": ["content.read", "pages.insert", "jobs", "http"],
+    "hosts": ["api.wordpress.org"],
+    "contributes": {
+        "cards": [
+            {
+                "id": "listing",
+                "label": "Store listing",
+                "description": "A card for an app, plugin or theme from its store page.",
+                "icon": "app-window",
+                "keywords": ["app", "plugin", "theme", "store", "listing"],
+                "places": ["articles"],
+                "fields": [
+                    { "key": "link", "type": "text", "label": "Store link", "description": "The address of a wordpress.org plugin or theme page.", "required": true, "maxLength": 500 },
+                    { "key": "style", "type": "select", "label": "Style", "description": "Full adds a short summary and screenshots.", "default": "compact", "options": [ { "value": "compact", "label": "Compact" }, { "value": "full", "label": "Full" } ] },
+                    { "key": "button", "type": "text", "label": "Button label", "description": "Leave empty for the store's own, such as View on WordPress.org.", "maxLength": 30 }
+                ]
+            }
+        ]
+    }
+}
