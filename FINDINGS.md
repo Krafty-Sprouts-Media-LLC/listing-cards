@@ -8,6 +8,18 @@ Gaps and bugs in Teme found while building Listing Cards (`krafty-sprouts/listin
 - **What we hit:** a listing card's data (name, icon, rating, price) has to be fetched before the page is drawn, because `render()` gets 100 ms. Nothing tells a plugin that one of its cards was placed or changed.
 - **Until it's fixed:** cards in articles are found by listening for `ContentSaved`, reading the body with `ItemBodyReader` and walking the document (needs `content.read`). Cards in a theme's region have no notification; they are fetched only by the scheduled refresh, once some other route knows about them.
 
+## Plugin cards: a choice field gets no options in an article
+
+- **Issue:** https://github.com/temecms/teme/issues/1139 (bug, when/soon)
+- **What we hit:** core asks `OffersCardChoices::choices()` only for cards in a theme region (`PluginCardChoices::for()` returns null for anything else), so a `choice` field can't be filled in for a card placed in an article.
+- **Until it's fixed:** see the design decision on the card's link field.
+
+## Saved drafts can't be read
+
+- **Noted on:** https://github.com/temecms/teme/issues/1116 (comment)
+- **What we hit:** `ContentSaved` fires for drafts, but `ItemBodyReader` reads only the published revision.
+- **Until it's fixed:** the article's listings are picked up on `ContentPublished`; a draft's preview shows the plain store link.
+
 ## Plugin cards: turn a pasted link into a plugin's card
 
 - **Issue:** https://github.com/temecms/teme/issues/1117 (enhancement, when/later)
