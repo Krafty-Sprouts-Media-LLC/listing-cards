@@ -36,3 +36,8 @@ Gaps and bugs in Teme found while building Listing Cards (`krafty-sprouts/listin
 
 - **What we saw:** the Style field (a `select` with `default: compact`) shows empty in the editor rather than its default. Choosing Full in the right-hand panel didn't stick after the panel closed; choosing it in the card's own form did.
 - **Until it's checked:** the card treats an empty style as compact, so readers see the default either way. File on temecms/teme once reproduced on a clean post.
+
+## Editor: the insert menu's plugin card entry
+
+- **Issues:** https://github.com/temecms/teme/issues/1148 (the stray "· from Listing Cards" line, and the card's description never shown) and https://github.com/temecms/teme/issues/1149 (the card's `app-window` icon drawn as a square).
+- **Until they're fixed:** nothing to change in the plugin; its manifest already declares the description and a valid Lucide icon.
