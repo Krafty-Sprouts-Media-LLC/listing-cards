@@ -20,6 +20,12 @@
     "hosts": [
         "api.wordpress.org"
     ],
+    "owns": {
+        "tables": [
+            "listing_cards_listings",
+            "listing_cards_uses"
+        ]
+    },
     "contributes": {
         "cards": [
             {
