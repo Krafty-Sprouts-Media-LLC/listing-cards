@@ -1,0 +1,15 @@
+# Findings
+
+Gaps and bugs in Teme found while building Listing Cards (`krafty-sprouts/listing-cards`).
+
+## Plugin cards: tell the plugin when its cards are saved
+
+- **Issue:** https://github.com/temecms/teme/issues/1116 (enhancement, when/later)
+- **What we hit:** a listing card's data (name, icon, rating, price) has to be fetched before the page is drawn, because `render()` gets 100 ms. Nothing tells a plugin that one of its cards was placed or changed.
+- **Until it's fixed:** cards in articles are found by listening for `ContentSaved`, reading the body with `ItemBodyReader` and walking the document (needs `content.read`). Cards in a theme's region have no notification; they are fetched only by the scheduled refresh, once some other route knows about them.
+
+## Plugin cards: turn a pasted link into a plugin's card
+
+- **Issue:** https://github.com/temecms/teme/issues/1117 (enhancement, when/later)
+- **What we hit:** pasting an App Store, Google Play or wordpress.org link can't turn into a listing card.
+- **Until it's fixed:** the editor adds the card from the block menu ("From plugins") and pastes the link into its field.
