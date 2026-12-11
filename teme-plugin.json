@@ -11,8 +11,15 @@
     "plugin": "KraftySprouts\\ListingCards\\ListingCards",
     "author": "Krafty Sprouts Media, LLC",
     "license": "GPL-2.0-or-later",
-    "capabilities": ["content.read", "pages.insert", "jobs", "http"],
-    "hosts": ["api.wordpress.org"],
+    "capabilities": [
+        "content.read",
+        "pages.insert",
+        "jobs",
+        "http"
+    ],
+    "hosts": [
+        "api.wordpress.org"
+    ],
     "contributes": {
         "cards": [
             {
@@ -20,13 +27,97 @@
                 "label": "Store listing",
                 "description": "A card for an app, plugin or theme from its store page.",
                 "icon": "app-window",
-                "keywords": ["app", "plugin", "theme", "store", "listing"],
-                "places": ["articles"],
+                "keywords": [
+                    "app",
+                    "plugin",
+                    "theme",
+                    "store",
+                    "listing"
+                ],
+                "places": [
+                    "articles"
+                ],
                 "fields": [
-                    { "key": "link", "type": "text", "label": "Store link", "description": "The address of a wordpress.org plugin or theme page.", "required": true, "maxLength": 500 },
-                    { "key": "style", "type": "select", "label": "Style", "description": "Full adds a short summary and screenshots.", "default": "compact", "options": [ { "value": "compact", "label": "Compact" }, { "value": "full", "label": "Full" } ] },
-                    { "key": "button", "type": "text", "label": "Button label", "description": "Leave empty for the store's own, such as View on WordPress.org.", "maxLength": 30 }
+                    {
+                        "key": "link",
+                        "type": "text",
+                        "label": "Store link",
+                        "description": "The address of a wordpress.org plugin or theme page.",
+                        "required": true,
+                        "maxLength": 500
+                    },
+                    {
+                        "key": "style",
+                        "type": "select",
+                        "label": "Style",
+                        "description": "Full adds a short summary and screenshots.",
+                        "default": "compact",
+                        "options": {
+                            "compact": "Compact",
+                            "full": "Full"
+                        }
+                    },
+                    {
+                        "key": "button",
+                        "type": "text",
+                        "label": "Button label",
+                        "description": "Leave empty for the store's own, such as View on WordPress.org.",
+                        "maxLength": 30
+                    }
                 ]
+            }
+        ],
+        "styles": [
+            {
+                "output": "card:listing",
+                "file": "dist/listing.css"
+            }
+        ],
+        "csp": {
+            "img": [
+                "ps.w.org",
+                "s.w.org",
+                "ts.w.org"
+            ]
+        },
+        "settings": [
+            {
+                "key": "country",
+                "type": "select",
+                "label": "Store country",
+                "description": "The App Store and Google Play country cards read prices, availability and names from.",
+                "default": "us",
+                "options": {
+                    "us": "United States",
+                    "gb": "United Kingdom",
+                    "ca": "Canada",
+                    "au": "Australia",
+                    "ng": "Nigeria",
+                    "in": "India",
+                    "de": "Germany",
+                    "fr": "France",
+                    "es": "Spain",
+                    "it": "Italy",
+                    "nl": "Netherlands",
+                    "br": "Brazil",
+                    "mx": "Mexico",
+                    "jp": "Japan"
+                }
+            },
+            {
+                "key": "language",
+                "type": "text",
+                "label": "Store language",
+                "description": "The language Google Play answers in, as a two-letter code such as en or fr.",
+                "default": "en",
+                "maxLength": 5
+            },
+            {
+                "key": "new_tab",
+                "type": "boolean",
+                "label": "Open store links in a new tab",
+                "description": "The card’s button opens the store in a new tab.",
+                "default": true
             }
         ]
     }
