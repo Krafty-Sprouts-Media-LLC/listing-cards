@@ -24,9 +24,16 @@ final class FakeJobs implements Jobs
     /** @var list<array{key: string, payload: array<string, mixed>, options: ?QueueOptions}> */
     public array $queued = [];
 
+    /** @var (\Closure(string, array<string, mixed>): void)|null runs as each job is queued, to see the state at that moment */
+    public ?\Closure $onQueue = null;
+
     public function queue(string $key, array $payload = [], ?string $label = null, ?QueueOptions $options = null): string
     {
         $this->queued[] = ['key' => $key, 'payload' => $payload, 'options' => $options];
+
+        if ($this->onQueue !== null) {
+            ($this->onQueue)($key, $payload);
+        }
 
         return 'run'.count($this->queued);
     }

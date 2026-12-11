@@ -129,3 +129,16 @@ it('removes a listing’s uses with it', function (): void {
     expect($listings->byId($a->id))->toBeNull()
         ->and(DB::table('listing_cards_uses')->count())->toBe(0);
 });
+
+it('answers the existing listing when another process added it first, inside a transaction', function (): void {
+    $listings = new Listings();
+    $parsed = new Parsed('wordpress-plugin', 'akismet', '');
+    [$first] = $listings->findOrCreate($parsed);
+
+    // As in the admin's save: one transaction, and the row already there when the insert runs.
+    [$again, $created] = DB::transaction(fn (): array => $listings->add($parsed));
+
+    expect($created)->toBeFalse()
+        ->and($again->id)->toBe($first->id)
+        ->and(DB::table('listing_cards_listings')->count())->toBe(1);
+});

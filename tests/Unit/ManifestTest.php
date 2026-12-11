@@ -43,6 +43,16 @@ it('styles the card with its own sheet and lets it load store images', function 
         ->and($contributes['csp'])->toBe(['img' => ['ps.w.org', 's.w.org', 'ts.w.org']]);
 });
 
+it('reads the theme’s own design tokens', function (): void {
+    $css = (string) file_get_contents(__DIR__.'/../../dist/listing.css');
+
+    expect($css)->toContain('var(--teme-accent')
+        ->and($css)->toContain('var(--teme-on-accent')
+        ->and($css)->toContain('var(--teme-rule')
+        ->and($css)->toContain('var(--teme-muted')
+        ->and($css)->not->toContain('--color-');
+});
+
 it('declares the store country, language and new tab settings', function (): void {
     $settings = collectFields(manifest()['contributes']['settings']);
 
@@ -59,7 +69,7 @@ it('answers a handler for each declared job and lists its hooks', function (): v
     $plugin = new ListingCards(new FakeSettings(), new FakeHttp(), new FakeJobs(), new FakeBodies(), new SpyCardsChanged());
 
     expect(array_keys($plugin->jobs()))->toBe(array_column($manifest['jobs'], 'key'))
-        ->and($manifest['hooks'])->toBe(['ContentPublished', 'ContentUnpublished', 'ContentTrashed', 'ContentDeleted'])
+        ->and($manifest['hooks'])->toBe(['ContentPublished', 'ContentRestored', 'ContentUnpublished', 'ContentTrashed', 'ContentDeleted'])
         ->and(array_column($manifest['jobs'], 'tries', 'key'))->toBe(['sync-item' => 3, 'fetch-listing' => 3, 'refresh-listings' => 1])
         ->and($manifest['schedules'])->toBe([['job' => 'refresh-listings', 'every' => 'day']]);
 });

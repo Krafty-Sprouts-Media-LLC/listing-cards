@@ -27,6 +27,7 @@ use Teme\Contracts\Cards\CardsChanged;
 use Teme\Contracts\Cards\HasCards;
 use Teme\Contracts\Content\ContentDeleted;
 use Teme\Contracts\Content\ContentPublished;
+use Teme\Contracts\Content\ContentRestored;
 use Teme\Contracts\Content\ContentTrashed;
 use Teme\Contracts\Content\ContentUnpublished;
 use Teme\Contracts\Content\ItemBodyReader;
@@ -65,12 +66,22 @@ final class ListingCards implements HasCards, HasPluginArea, Plugin, PluginHasJo
      */
     public function register(Hooks $hooks): void
     {
-        $hooks->on(ContentPublished::class, function (ContentPublished $event): void {
-            $this->jobs->queue(SyncItem::KEY, ['item' => $event->item->id], null, new QueueOptions(uniqueKey: 'sync-'.$event->item->id));
-        });
+        $hooks->on(ContentPublished::class, fn (ContentPublished $event) => $this->queueSync($event->item->id));
+        // Restoring from the trash brings a published article back without ContentPublished.
+        $hooks->on(ContentRestored::class, fn (ContentRestored $event) => $this->queueSync($event->item->id));
         $hooks->on(ContentUnpublished::class, static fn (ContentUnpublished $event) => new Uses()->removeFor($event->item->id));
         $hooks->on(ContentTrashed::class, static fn (ContentTrashed $event) => new Uses()->removeFor($event->item->id));
         $hooks->on(ContentDeleted::class, static fn (ContentDeleted $event) => new Uses()->removeFor($event->id));
+    }
+
+    /**
+     * Queues a sync of the article's listings, once while one waits.
+     *
+     * @since 0.1.0
+     */
+    private function queueSync(string $itemId): void
+    {
+        $this->jobs->queue(SyncItem::KEY, ['item' => $itemId], null, new QueueOptions(uniqueKey: 'sync-'.$itemId));
     }
 
     /**

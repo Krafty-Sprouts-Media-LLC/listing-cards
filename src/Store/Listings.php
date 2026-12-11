@@ -12,7 +12,6 @@ declare(strict_types=1);
 namespace KraftySprouts\ListingCards\Store;
 
 use DateTimeImmutable;
-use Illuminate\Database\UniqueConstraintViolationException;
 use KraftySprouts\ListingCards\Sources\Fetched;
 use KraftySprouts\ListingCards\Sources\Parsed;
 use stdClass;
@@ -69,22 +68,31 @@ final class Listings implements FindsListing
             return [$found, false];
         }
 
-        $id = Db::newId();
+        return $this->add($parsed);
+    }
 
-        try {
-            Db::table(Db::LISTINGS)->insert([
-                'id' => $id,
-                'source' => $parsed->source,
-                'external_id' => $parsed->externalId,
-                'country' => $parsed->country,
-                'status' => Listing::PENDING,
-                'created_at' => Db::now(),
-            ]);
-        } catch (UniqueConstraintViolationException) {
-            return [$this->find($parsed) ?? throw new \LogicException('A listing vanished as it was added.'), false];
-        }
+    /**
+     * Adds the listing as pending, or answers the one another process added
+     * first; the second value says whether it was added now.
+     *
+     * @return array{0: Listing, 1: bool}
+     *
+     * @since 0.1.0
+     */
+    public function add(Parsed $parsed): array
+    {
+        // ON CONFLICT DO NOTHING: a listing another process added first is no
+        // error, so a surrounding transaction (the admin's save) stays usable.
+        $added = Db::table(Db::LISTINGS)->insertOrIgnore([
+            'id' => Db::newId(),
+            'source' => $parsed->source,
+            'external_id' => $parsed->externalId,
+            'country' => $parsed->country,
+            'status' => Listing::PENDING,
+            'created_at' => Db::now(),
+        ]);
 
-        return [$this->byId($id) ?? throw new \LogicException('A listing vanished as it was added.'), true];
+        return [$this->find($parsed) ?? throw new \LogicException('A listing vanished as it was added.'), $added === 1];
     }
 
     /**

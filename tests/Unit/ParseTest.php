@@ -31,6 +31,10 @@ it('reads a wordpress.org plugin link however it was pasted', function (string $
     'https://wordpress.org/plugins/akismet/?utm_source=x',
     'https://www.wordpress.org/plugins/akismet/advanced/',
     '  https://wordpress.org/plugins/Akismet/  ',
+    'wordpress.org/plugins/akismet/',
+    'www.wordpress.org/plugins/akismet',
+    'https://de.wordpress.org/plugins/akismet/',
+    'fr.wordpress.org/plugins/akismet/',
 ]);
 
 it('reads a wordpress.org theme link', function (): void {
@@ -47,6 +51,9 @@ it('refuses what is not a single plugin or theme page', function (string $link):
     'https://wordpress.org/themes/tags/blog/',
     'https://example.com/plugins/akismet/',
     'https://wordpress.org.evil.example/plugins/akismet/',
+    'https://evilwordpress.org/plugins/akismet/',
+    'https://a.b.wordpress.org/plugins/akismet/',
+    'ftp://wordpress.org/plugins/akismet/',
     'https://wordpress.org/plugins/bad_slug!/',
     'not a link',
     '',

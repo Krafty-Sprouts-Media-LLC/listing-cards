@@ -28,6 +28,9 @@ use KraftySprouts\ListingCards\Tests\Support\FakeHttp;
 use KraftySprouts\ListingCards\Tests\Support\FakeJobContext;
 use KraftySprouts\ListingCards\Tests\Support\FakeJobs;
 use KraftySprouts\ListingCards\Tests\Support\FakeSettings;
+use App\Domain\Contents\Operations\Input\ContentActionInput;
+use App\Domain\Contents\Operations\RestoreContent;
+use Teme\Testing\Acting;
 use Teme\Testing\TemeTestCase;
 
 uses(TemeTestCase::class);
@@ -122,3 +125,29 @@ it('forgets an article’s uses when it is unpublished or trashed', function (st
 
     expect(new Uses()->countFor($listing->id))->toBe(0);
 })->with(['unpublish', 'trash']);
+
+it('records the article’s uses before it queues a listing’s first fetch', function (): void {
+    $this->bodies->documents['item1'] = FakeBodies::withCards([AKISMET_LINK]);
+    $seen = [];
+    $this->jobs->onQueue = function (string $key, array $payload) use (&$seen): void {
+        $seen[] = new Uses()->itemsFor((string) $payload['listing']);
+    };
+
+    $this->sync->handle(new FakeJobContext(['item' => 'item1']));
+
+    // A fetch that finishes at once must find the article, or its page is never purged.
+    expect($seen)->toBe([['item1']]);
+});
+
+it('syncs an article again when it is restored from the trash', function (): void {
+    $item = $this->publish('A review');
+    $editor = $this->person('editor');
+    $this->trash($item, $editor);
+    [$listing] = new Listings()->findOrCreate(new Parsed('wordpress-plugin', 'akismet', ''));
+    new Uses()->replaceFor($item->id, [$listing->id]);
+
+    new Acting()->as($editor, fn (): mixed => app(RestoreContent::class)->execute(new ContentActionInput($item->id, (string) $editor->id)), 'Restoring');
+
+    // The restored body has no cards, so the sync the restore queued leaves the article no uses.
+    expect(new Uses()->countFor($listing->id))->toBe(0);
+});

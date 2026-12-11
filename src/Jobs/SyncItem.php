@@ -60,7 +60,7 @@ final class SyncItem implements JobHandler
         }
 
         $ids = [];
-        $added = 0;
+        $new = [];
 
         foreach (CardLinks::in($document) as $link) {
             $parsed = $this->sources->parse($link, $this->config->country());
@@ -73,12 +73,17 @@ final class SyncItem implements JobHandler
             $ids[] = $listing->id;
 
             if ($created) {
-                $this->jobs->queue(FetchListing::KEY, ['listing' => $listing->id]);
-                $added++;
+                $new[] = $listing->id;
             }
         }
 
+        // Uses first: a fetch that finishes at once must find this article to purge it.
         $this->uses->replaceFor($itemId, $ids);
-        $context->summary(__('The article shows :count listings; :added are new.', ['count' => count(array_unique($ids)), 'added' => $added]));
+
+        foreach ($new as $id) {
+            $this->jobs->queue(FetchListing::KEY, ['listing' => $id]);
+        }
+
+        $context->summary(__('The article shows :count listings; :added are new.', ['count' => count(array_unique($ids)), 'added' => count($new)]));
     }
 }

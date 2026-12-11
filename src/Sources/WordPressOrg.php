@@ -144,13 +144,21 @@ abstract class WordPressOrg implements Source
 
     public function parse(string $link): ?string
     {
-        $parts = parse_url(trim($link));
+        $link = trim($link);
+
+        // Editors often paste a link without its scheme: wordpress.org/plugins/x/.
+        if (preg_match('#^[a-z][a-z0-9+.-]*://#i', $link) !== 1) {
+            $link = 'https://'.$link;
+        }
+
+        $parts = parse_url($link);
 
         if (! is_array($parts) || ! in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)) {
             return null;
         }
 
-        if (! in_array(strtolower($parts['host'] ?? ''), ['wordpress.org', 'www.wordpress.org'], true)) {
+        // wordpress.org itself, www., or one locale site such as de. or pt-br.
+        if (preg_match('/^(?:(?:www|[a-z]{2,3}(?:-[a-z]{2,4})?)\.)?wordpress\.org$/', strtolower($parts['host'] ?? '')) !== 1) {
             return null;
         }
 

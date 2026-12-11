@@ -1,9 +1,9 @@
-/* Listing Cards: the Store listing card. Uses the theme's colours where it gives them. */
+/* Listing Cards: the Store listing card. Reads Teme's --teme-* design tokens, as core's cards do. */
 .lc-card {
-    --lc-accent: var(--color-accent, #2563eb);
-    --lc-on-accent: var(--color-on-accent, #fff);
-    --lc-border: var(--color-border, #e5e7eb);
-    --lc-muted: var(--color-text-muted, #6b7280);
+    --lc-accent: var(--teme-accent, #2563eb);
+    --lc-on-accent: var(--teme-on-accent, #fff);
+    --lc-border: var(--teme-rule, #e5e7eb);
+    --lc-muted: var(--teme-muted, #6b7280);
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr) auto;
     gap: 0.875rem;
@@ -12,7 +12,6 @@
     padding: 0.875rem 1rem;
     border: 1px solid var(--lc-border);
     border-radius: 12px;
-    background: var(--color-surface, transparent);
 }
 .lc-icon { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
 .lc-card:not(:has(.lc-icon)) { grid-template-columns: minmax(0, 1fr) auto; }
