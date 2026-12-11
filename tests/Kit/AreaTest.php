@@ -52,7 +52,7 @@ it('adds the same link only once', function (): void {
 
 it('refuses a link no store reads', function (): void {
     expect(fn () => $this->area->save('listings', null, ['link' => 'https://example.com/']))
-        ->toThrow(AssertionFailedError::class, 'This isn’t a store link Listing Cards knows.');
+        ->toThrow(AssertionFailedError::class, 'This isn’t a store link Listing Cards knows. Paste a wordpress.org plugin or theme, or an App Store app, address.');
 
     expect(DB::table('listing_cards_listings')->count())->toBe(0);
 });
@@ -126,4 +126,19 @@ it('deletes an unused listing and keeps a used one', function (): void {
 
     expect($listings->byId($unused->id))->toBeNull()
         ->and($listings->byId($used->id))->not->toBeNull();
+});
+
+it('adds an App Store listing in the site’s store country and labels its store', function (): void {
+    $this->outbound()->answer('itunes.apple.com', 200, (string) file_get_contents(__DIR__.'/../Fixtures/appstore-facebook.json'));
+
+    $saved = $this->area->save('listings', null, ['link' => 'https://apps.apple.com/us/app/facebook/id284882215']);
+    $listing = new Listings()->byId($saved['id']);
+    $row = array_column($this->area->rows('listings')['rows'], null, 'id')[$saved['id']];
+
+    expect($listing?->source)->toBe('app-store')
+        ->and($listing?->externalId)->toBe('284882215')
+        ->and($listing?->country)->toBe('us')
+        ->and($listing?->status)->toBe(Listing::OK)
+        ->and($row['cells']['name']['value'])->toBe('Facebook')
+        ->and($row['cells']['source']['value'])->toBe('App Store');
 });

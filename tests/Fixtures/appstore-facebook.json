@@ -1,0 +1,38 @@
+{
+ "resultCount": 1,
+ "results": [
+  {
+   "trackId": 284882215,
+   "trackName": "Facebook",
+   "sellerName": "Meta Platforms, Inc.",
+   "artistName": "Meta Platforms, Inc.",
+   "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/92/43/0792432c-3d10-31d5-74cb-ca08d49b001f/Icon-Production-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg",
+   "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/92/43/0792432c-3d10-31d5-74cb-ca08d49b001f/Icon-Production-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "averageUserRating": 4.52879,
+   "userRatingCount": 29658195,
+   "formattedPrice": "Free",
+   "price": 0.0,
+   "currency": "USD",
+   "primaryGenreName": "Social Networking",
+   "version": "590.0.0",
+   "currentVersionReleaseDate": "2026-12-08T10:58:08Z",
+   "description": "Where real people propel your curiosity. Whether you’re thrifting gear, showing reels to that group who gets it, or sharing laughs over fun images reimagined by AI, Facebook helps you make things happen like no other social network.\n\nExplore and expand your interests: \n* Shop Marketplace for hidden gems and take your hobbies to the next level\n* Personalize your Feed to see more of what you like, less of what you don’t\n* Ask Meta AI for information and get answers instantly\n* Drive into reels that reflect the things you're interested in\n* Search Facebook on any topic and get more interactive results\n\nConnect with people and communities:\n* Join groups to learn tips from real people who’ve been",
+   "screenshotUrls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ec/d3/9c/ecd39c66-4b07-f453-c811-6513d6e05e8d/1-iOS-Marketplace.png/320x480bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2c/7f/2e/2c7f2e51-ddac-7171-3a48-7c5f13ecdf1c/2-iOS-Groups.png/320x480bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/42/e6/c4/42e6c43e-3dc2-f660-74d0-b165daba3c78/3-iOS-Events.png/320x480bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/93/17/5d/93175d3f-280e-6b48-aa0f-02a6d1c77e84/4-iOS-Home.png/320x480bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/09/4a/c6/094ac6b4-6426-ca56-2de7-f8987de87371/5-iOS-Reels.png/320x480bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a5/42/9d/a5429d80-9eee-b805-adf6-9ab48dfd0093/6-iOS-Profile.png/320x480bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e1/48/f3/e148f35a-3780-3540-c829-660aea58dd3d/8-iOS-ProMode.png/320x480bb.jpg"
+   ],
+   "ipadScreenshotUrls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c5/65/da/c565da12-1bbe-8139-9f75-80701690d21d/iPad2-Marketplace.png/576x768bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/07/19/75/071975e8-2526-6aa8-522d-8aa2f4129ddf/iPad2-Feed.png/576x768bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/61/66/08/616608af-bed2-e5d5-23ce-e74d6f26a48f/iPad2-Reels.png/576x768bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c2/7b/9d/c27b9d56-4a24-0597-3004-e7a8eb116ef3/iPad2-Reels-Messaging.png/576x768bb.png"
+   ],
+   "trackViewUrl": "https://apps.apple.com/us/app/facebook/id284882215?uo=4"
+  }
+ ]
+}
