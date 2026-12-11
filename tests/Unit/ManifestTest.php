@@ -50,7 +50,10 @@ it('reads the theme’s own design tokens', function (): void {
         ->and($css)->toContain('var(--teme-on-accent')
         ->and($css)->toContain('var(--teme-rule')
         ->and($css)->toContain('var(--teme-muted')
-        ->and($css)->not->toContain('--color-');
+        ->and($css)->not->toContain('--color-')
+        // Narrow columns, not only narrow screens, stack the card.
+        ->and($css)->toContain('.card-plugin-listing-cards-listing { container: lc-card / inline-size; }')
+        ->and($css)->toContain('@container lc-card (max-width: 30rem)');
 });
 
 it('declares the store country, language and new tab settings', function (): void {
