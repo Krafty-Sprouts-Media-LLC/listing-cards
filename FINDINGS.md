@@ -32,10 +32,10 @@ Gaps and bugs in Teme found while building Listing Cards (`krafty-sprouts/listin
 - **What we hit:** the kit's `publish()` takes paragraphs only, so a kit test can't place a Store listing card in an article.
 - **Until it's fixed:** `tests/Kit/SyncTest.php` drives `SyncItem` with a stand-in `ItemBodyReader` (`tests/Support/FakeBodies.php`), and proves the publish hook through a draft that already had a recorded use. The card's markup is tested in unit tests.
 
-## Editor: a card's select field (seen on balafama, Teme 1.23.0; not yet filed)
+## Editor: the card's form appears twice, and its select field
 
-- **What we saw:** the Style field (a `select` with `default: compact`) shows empty in the editor rather than its default. Choosing Full in the right-hand panel didn't stick after the panel closed; choosing it in the card's own form did.
-- **Until it's checked:** the card treats an empty style as compact, so readers see the default either way. File on temecms/teme once reproduced on a clean post.
+- **Issues:** https://github.com/temecms/teme/issues/1150 (the card's fields shown both in the article and in the right-hand panel, under wording about "a theme's regions") and https://github.com/temecms/teme/issues/1151 (the Style select shows empty instead of Compact; a choice made in the panel didn't stick once).
+- **Until they're fixed:** fill the card in from its own form in the article. An empty Style draws as compact, so readers see the default either way.
 
 ## Editor: the insert menu's plugin card entry
 
