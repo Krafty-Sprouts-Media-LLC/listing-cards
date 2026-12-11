@@ -1,0 +1,15 @@
+{
+ "name": "&lt;b&gt;Bold&lt;/b&gt; <script>alert(1)</script>Plugin",
+ "slug": "bold",
+ "version": "1.0",
+ "author": "<a href=\"https://x\">Eve <img src=x onerror=alert(1)></a>",
+ "rating": 80,
+ "num_ratings": 5,
+ "active_installs": 1200,
+ "last_updated": "2025-01-01 1:00am GMT",
+ "short_description": "<p>Does <strong>bold</strong> things &amp; more.</p><script>steal()</script>",
+ "icons": {
+  "1x": "https://ps.w.org/bold/assets/icon-128x128.png"
+ },
+ "screenshots": []
+}

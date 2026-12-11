@@ -1,0 +1,20 @@
+{
+ "name": "Astra",
+ "slug": "astra",
+ "version": "4.14.4",
+ "author": {
+  "user_nicename": "brainstormforce",
+  "profile": "https://profiles.wordpress.org/brainstormforce/",
+  "avatar": "https://secure.gravatar.com/avatar/b9280ac641a862e2e148513dfb9567e56a273b649dbfad5df6867d4700a685d2?s=96&d=monsterid&r=g",
+  "display_name": "Brainstorm Force",
+  "author": "Brainstorm Force",
+  "author_url": "https://wpastra.com/about/?utm_source=theme_preview&utm_medium=author_link&utm_campaign=astra_theme"
+ },
+ "rating": 98,
+ "num_ratings": 6566,
+ "last_updated": "2026-12-08",
+ "screenshot_url": "//ts.w.org/wp-content/themes/astra/screenshot.jpg?ver=4.14.4",
+ "sections": {
+  "description": "The Astra WordPress theme is lightning-fast and highly customizable. It has over 1 million downloads and the only theme in the world with 6,000+ five-star reviews! It’s ideal for professional web designers, solopreneurs, small businesses, eCommerce, membership sites and any type of website. It offers special features and templates so it works perfectly with all page builders like Spectra, Elementor, Beaver Builder, etc. Fast performance, clean code, mobile-first design and schema markup are all built-in, making the theme exceptionally SEO-friendly. It’s fully compatible with WooCommerce, SureC"
+ }
+}
