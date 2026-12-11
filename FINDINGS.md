@@ -25,3 +25,14 @@ Gaps and bugs in Teme found while building Listing Cards (`krafty-sprouts/listin
 - **Issue:** https://github.com/temecms/teme/issues/1117 (enhancement, when/later)
 - **What we hit:** pasting an App Store, Google Play or wordpress.org link can't turn into a listing card.
 - **Until it's fixed:** the editor adds the card from the block menu ("From plugins") and pastes the link into its field.
+
+## Testing kit: no way to publish an article with a plugin card
+
+- **Issue:** https://github.com/temecms/teme/issues/1141 (enhancement, when/later)
+- **What we hit:** the kit's `publish()` takes paragraphs only, so a kit test can't place a Store listing card in an article.
+- **Until it's fixed:** `tests/Kit/SyncTest.php` drives `SyncItem` with a stand-in `ItemBodyReader` (`tests/Support/FakeBodies.php`), and proves the publish hook through a draft that already had a recorded use. The card's markup is tested in unit tests.
+
+## Editor: a card's select field (seen on balafama, Teme 1.23.0; not yet filed)
+
+- **What we saw:** the Style field (a `select` with `default: compact`) shows empty in the editor rather than its default. Choosing Full in the right-hand panel didn't stick after the panel closed; choosing it in the card's own form did.
+- **Until it's checked:** the card treats an empty style as compact, so readers see the default either way. File on temecms/teme once reproduced on a clean post.

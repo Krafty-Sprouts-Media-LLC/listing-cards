@@ -1,0 +1,41 @@
+{
+ "name": "Akismet Anti-spam: Spam Protection",
+ "slug": "akismet",
+ "version": "5.7.2",
+ "author": "<a href=\"https://profiles.wordpress.org/automattic/\">Automattic</a>",
+ "rating": 94,
+ "num_ratings": 1187,
+ "active_installs": 5000000,
+ "last_updated": "2026-12-08 11:33am GMT",
+ "short_description": "The best anti-spam protection to block spam comments and spam in a contact form. The most trusted antispam solution for WordPress and WooCommerce.",
+ "icons": {
+  "1x": "https://ps.w.org/akismet/assets/icon-128x128.png?rev=2818463",
+  "2x": "https://ps.w.org/akismet/assets/icon-256x256.png?rev=2818463"
+ },
+ "screenshots": {
+  "1": {
+   "src": "https://ps.w.org/akismet/assets/screenshot-1.png?rev=1",
+   "caption": "Shot 1"
+  },
+  "2": {
+   "src": "https://ps.w.org/akismet/assets/screenshot-2.png?rev=1",
+   "caption": "Shot 2"
+  },
+  "3": {
+   "src": "https://ps.w.org/akismet/assets/screenshot-3.png?rev=1",
+   "caption": "Shot 3"
+  },
+  "4": {
+   "src": "https://ps.w.org/akismet/assets/screenshot-4.png?rev=1",
+   "caption": "Shot 4"
+  },
+  "5": {
+   "src": "https://ps.w.org/akismet/assets/screenshot-5.png?rev=1",
+   "caption": "Shot 5"
+  },
+  "6": {
+   "src": "https://ps.w.org/akismet/assets/screenshot-6.png?rev=1",
+   "caption": "Shot 6"
+  }
+ }
+}
