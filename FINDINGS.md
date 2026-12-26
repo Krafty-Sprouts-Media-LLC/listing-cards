@@ -44,3 +44,9 @@ Gaps and bugs in Teme found while building Listing Cards (`krafty-sprouts/listin
 
 - **Issues:** https://github.com/temecms/teme/issues/1148 (the stray "· from Listing Cards" line, and the card's description never shown) and https://github.com/temecms/teme/issues/1149 (the card's `app-window` icon drawn as a square).
 - **Until they're fixed:** nothing to change in the plugin; its manifest already declares the description and a valid Lucide icon.
+
+## A theme's general rules beat a card's own styles
+
+- **Issue:** https://github.com/temecms/teme/issues/1826 (bug, when/later)
+- **What we hit:** Teme puts every theme rule above every plugin rule, so a theme's `a { color: inherit }` drew the button's words in the button's own colour, and its heading margin pushed the name down.
+- **Until it's fixed:** the button's text colour and the name's margin are `!important` in `dist/listing.css`.
