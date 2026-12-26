@@ -1,5 +1,7 @@
 # Findings
 
+> **2026-12-26:** Teme has fixed all of the issues below except #1117 (turning a pasted link into a card). Listing Cards 0.2.1 already uses #1152 (`"edit": "inline"`). Still to take up here: fetching on save with `CardsSaved` (#1116), a library search in the card (#1139), and kit tests that publish a real card (#1141).
+
 Gaps and bugs in Teme found while building Listing Cards (`krafty-sprouts/listing-cards`).
 
 ## Plugin cards: tell the plugin when its cards are saved

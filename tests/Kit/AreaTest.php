@@ -22,7 +22,7 @@ uses(TemeTestCase::class);
 
 beforeEach(function (): void {
     // Never balafama's own database: the run must be on the plugin's test database.
-    expect(DB::connection()->getDatabaseName())->toBe('listing_cards_test');
+    expect(DB::connection()->getDatabaseName())->toMatch('/^listing_cards(_[a-z]+)?_test$/');
 
     $this->area = $this->plugin(__DIR__.'/../..')->enable(agreeHosts: true)->area();
     // The test queue runs jobs at once, so a save's fetch asks wordpress.org straight away.

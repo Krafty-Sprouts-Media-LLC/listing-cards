@@ -43,7 +43,7 @@ function akismetAnswer(): string
 
 beforeEach(function (): void {
     // Never balafama's own database: the run must be on the plugin's test database.
-    expect(DB::connection()->getDatabaseName())->toBe('listing_cards_test');
+    expect(DB::connection()->getDatabaseName())->toMatch('/^listing_cards(_[a-z]+)?_test$/');
 
     $this->plugin = $this->plugin(__DIR__.'/../..')->enable(agreeHosts: true);
     $this->http = new FakeHttp();

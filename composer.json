@@ -1,12 +1,22 @@
 {
     "name": "krafty-sprouts/listing-cards",
-    "description": "Listing Cards for TemeCMS: cards in your articles for wordpress.org plugins and themes, App Store and Google Play apps, kept fresh in the background.",
+    "description": "Cards in your articles for App Store apps and wordpress.org plugins and themes, with their rating, price and a store button, kept fresh in the background.",
     "type": "teme-plugin",
     "license": "GPL-2.0-or-later",
-    "authors": [{ "name": "Krafty Sprouts Media, LLC" }],
+    "authors": [
+        {
+            "name": "Krafty Sprouts Media, LLC",
+            "homepage": "https://kraftysprouts.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/Krafty-Sprouts-Media-LLC/listing-cards/issues",
+        "docs": "https://github.com/Krafty-Sprouts-Media-LLC/listing-cards#readme",
+        "security": "https://github.com/Krafty-Sprouts-Media-LLC/listing-cards/security"
+    },
     "require": {
         "php": "^8.4",
-        "teme/contracts": "^1.21"
+        "teme/contracts": "^1.29"
     },
     "require-dev": {
         "pestphp/pest": "^5.0"
@@ -25,7 +35,9 @@
         "test": "pest"
     },
     "config": {
-        "allow-plugins": { "pestphp/pest-plugin": true },
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
         "sort-packages": true
     },
     "minimum-stability": "stable",

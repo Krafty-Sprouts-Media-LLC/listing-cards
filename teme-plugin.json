@@ -3,14 +3,29 @@
     "name": "krafty-sprouts/listing-cards",
     "code": "listing-cards",
     "label": "Listing Cards",
-    "description": "Cards in your articles for App Store apps and wordpress.org plugins and themes: icon, name, developer, rating, price and a button to the store. Paste the store link into the card; the plugin fetches the details in the background and keeps them fresh. Reviews and list articles get the facts readers look for, without copying them by hand.",
-    "version": "0.2.0",
+    "description": "Cards in your articles for App Store apps and wordpress.org plugins and themes: icon, name, developer, rating, price and a button to the store. Paste the store link; the details are fetched in the background and refreshed daily. Early version: Google Play isn’t in yet.",
+    "version": "0.2.1",
     "requires": {
-        "teme": "^1.21"
+        "teme": "^1.29"
     },
     "plugin": "KraftySprouts\\ListingCards\\ListingCards",
     "author": "Krafty Sprouts Media, LLC",
     "license": "GPL-2.0-or-later",
+    "icon": "art/icon.png",
+    "screenshots": [
+        {
+            "path": "art/cards.jpg",
+            "caption": "Cards in an article: a plugin, a theme in the full style, and an App Store app."
+        },
+        {
+            "path": "art/editor.jpg",
+            "caption": "Adding a card in the editor: paste the store link and choose a style."
+        },
+        {
+            "path": "art/listings.jpg",
+            "caption": "Every listing, with its rating, status, last fetch and how many articles use it."
+        }
+    ],
     "capabilities": [
         "content.read",
         "pages.insert",
@@ -110,7 +125,8 @@
                         "description": "Leave empty for the store's own, such as View on WordPress.org.",
                         "maxLength": 30
                     }
-                ]
+                ],
+                "edit": "inline"
             }
         ],
         "styles": [
@@ -150,14 +166,6 @@
                     "mx": "Mexico",
                     "jp": "Japan"
                 }
-            },
-            {
-                "key": "language",
-                "type": "text",
-                "label": "Store language",
-                "description": "The language Google Play answers in, from Listing Cards 0.3.0, as a two-letter code such as en or fr.",
-                "default": "en",
-                "maxLength": 5
             },
             {
                 "key": "new_tab",

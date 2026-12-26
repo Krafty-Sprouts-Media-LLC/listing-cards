@@ -8,8 +8,8 @@
   - `[appbox <store> <id> <style>]` (WP AppBox): `appstore` → `https://apps.apple.com/app/id<id>`, `googleplay` → `https://play.google.com/store/apps/details?id=<id>` (from 0.3.0), `wordpress` → `https://wordpress.org/plugins/<id>/`; `compact`/`simple` → compact, `screenshots` → full. Other stores return `null` and stay waiting until their source exists.
   - `[wp-pic slug="…" type="plugin|theme"]` and the block `wp-plugin-info-card/wp-plugin-info-card` (WP Plugin Info Card) → the wordpress.org plugin or theme link; `large` and `flex` layouts → full.
   - Not converted yet: `wp-pic-query`, `wp-pic-site-plugins`, `wp-pic-badges`, `wp-pic-plugin-screenshots`, `github-info-card` and their blocks.
-- **Library search inside the card.** Add a `choice` field to the `listing` card so editors can pick a listing from the library or paste a link in one field. Waits for temecms/teme#1139 (core gives a card's `choice` field no options in an article).
-- **Fetch on save, not only on publish.** Waits for temecms/teme#1116 (tell a plugin when its cards are saved), so a draft's preview shows the full card.
+- **Library search inside the card.** Add a `choice` field to the `listing` card so editors can pick a listing from the library or paste a link in one field. Possible since Teme 2.3.1 (temecms/teme#1139).
+- **Fetch on save, not only on publish.** Possible since Teme 2.9 with `CardsSaved` (temecms/teme#1116), so a draft's preview shows the full card.
 
 ## Decisions
 
