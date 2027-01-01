@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 — 2027-01-01
+
+- Ready for Teme 5. It works on earlier versions as before.
+
 ## 0.2.1 — 2026-12-26
 
 - Fixed: on some themes the button's words had the same colour as the button, so nobody could read them, and the name had a gap above it.

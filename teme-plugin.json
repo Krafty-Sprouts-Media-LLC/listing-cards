@@ -4,9 +4,9 @@
     "code": "listing-cards",
     "label": "Listing Cards",
     "description": "Cards in your articles for App Store apps and wordpress.org plugins and themes: icon, name, developer, rating, price and a button to the store. Paste the store link; the details are fetched in the background and refreshed daily. Early version: Google Play isn’t in yet.",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "requires": {
-        "teme": "^1.29"
+        "teme": "^1.29 || ^2.0"
     },
     "plugin": "KraftySprouts\\ListingCards\\ListingCards",
     "author": "Krafty Sprouts Media, LLC",

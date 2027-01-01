@@ -23,7 +23,7 @@ it('declares one article card named listing', function (): void {
 
     expect($manifest['name'])->toBe('krafty-sprouts/listing-cards')
         ->and($manifest['code'])->toBe('listing-cards')
-        ->and($manifest['requires']['teme'])->toBe('^1.29')
+        ->and($manifest['requires']['teme'])->toBe('^1.29 || ^2.0')
         ->and($manifest['contributes']['cards'])->toHaveCount(1)
         ->and($card['id'])->toBe('listing')
         ->and($card['places'])->toBe(['articles'])
@@ -90,7 +90,7 @@ it('reaches wordpress.org and the App Store, and reads both', function (): void 
 
     expect(manifest()['hosts'])->toBe(['api.wordpress.org', 'itunes.apple.com'])
         ->and(array_map(fn ($source) => $source->key(), $plugin->sources()->all()))->toBe(['wordpress-plugin', 'wordpress-theme', 'app-store'])
-        ->and(manifest()['version'])->toBe('0.2.1');
+        ->and(manifest()['version'])->toBe('0.2.2');
 });
 
 it('answers a card for each declared id', function (): void {
